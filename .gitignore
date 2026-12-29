@@ -1,0 +1,12 @@
+target/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/mcp.json
+.env
+.env.*
+!.env.example
+.secrets/
+*.token
+*.log
+
