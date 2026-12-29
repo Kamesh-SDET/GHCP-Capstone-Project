@@ -53,4 +53,20 @@ powershell -ExecutionPolicy Bypass -File testautomation/library-api-smoke.ps1
 
 The smoke test expects the API to be running.
 
+### TypeScript API tests (Playwright)
+
+Start the API locally as described above, then run these commands from the repository root:
+
+```powershell
+npm --prefix testautomation install
+npm --prefix testautomation test
+```
+
+These are API-only tests using Playwright's request fixture; they do not launch a browser or require browser binaries. The test suite creates uniquely named synthetic books and talks only to the local API. Set `API_BASE_URL` to use a different API origin (default: `http://localhost:8080`), for example:
+
+```powershell
+$env:API_BASE_URL = "http://localhost:8081"
+npm --prefix testautomation test
+```
+
 See [business requirements](docs/business-requirements.md) and [development workflow](docs/development-workflow.md).
