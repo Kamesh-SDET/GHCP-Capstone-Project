@@ -1,4 +1,7 @@
 target/
+testautomation/node_modules/
+testautomation/test-results/
+testautomation/playwright-report/
 .idea/
 .vscode/*
 !.vscode/extensions.json

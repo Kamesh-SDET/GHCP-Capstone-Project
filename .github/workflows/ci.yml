@@ -8,6 +8,18 @@ permissions:
   contents: read
 
 jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: low
+          fail-on-scopes: runtime,development,unknown
+
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -19,3 +31,44 @@ jobs:
           cache: maven
       - name: Verify backend
         run: mvn -B -f backend/pom.xml verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: testautomation/package-lock.json
+      - name: Install locked Playwright dependencies
+        run: npm ci --prefix testautomation
+      - name: Audit npm dependencies
+        run: npm audit --prefix testautomation --audit-level=low
+      - name: Check SDLC document structure
+        run: node testautomation/check_sdlc_docs.mjs
+      - name: Run Playwright API tests against local API
+        shell: bash
+        run: |
+          set -euo pipefail
+          mvn -B -f backend/pom.xml spring-boot:run &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          ready=false
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 1 http://localhost:8080/api/books >/dev/null; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              wait "$server_pid"
+              echo "The local API process exited before readiness."
+              exit 1
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != true ]]; then
+            echo "The local API did not become ready at http://localhost:8080/api/books within 60 seconds."
+            exit 1
+          fi
+          npm --prefix testautomation test
