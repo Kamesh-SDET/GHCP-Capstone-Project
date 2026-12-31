@@ -66,6 +66,6 @@ mvn -B -f backend/pom.xml verify
 powershell -ExecutionPolicy Bypass -File testautomation/library-api-smoke.ps1
 ```
 
-The smoke test expects the API to be running.
+The smoke test uses the API if it is already running. Otherwise it starts the API with Maven and stops it afterwards.
 
 See [business requirements](docs/business-requirements.md) and [development workflow](docs/development-workflow.md).

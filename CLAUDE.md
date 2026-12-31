@@ -4,7 +4,7 @@ Java 21 / Spring Boot demo API used to exercise an agentic SDLC workflow. Storag
 
 - Product baseline: `docs/business-requirements.md` plus the approved Jira story.
 - Verify backend changes: `mvn -B -f backend/pom.xml verify`
-- Smoke test (API must be running on port 8080): `powershell -ExecutionPolicy Bypass -File testautomation/library-api-smoke.ps1`
+- Smoke test (starts and stops the API if it is not already running): `powershell -ExecutionPolicy Bypass -File testautomation/library-api-smoke.ps1`
 - Deliver a requirement end to end with `/run-sdlc <requirement or Jira key>`. Its settings are in `.claude/sdlc-config.json`; private targets go in the uncommitted `.claude/sdlc-config.local.json`.
 - `.github/agents/` and `.github/skills/` are the GitHub Copilot version of the workflow. Claude Code uses `.claude/`.
 

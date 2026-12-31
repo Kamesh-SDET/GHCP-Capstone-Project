@@ -15,7 +15,7 @@ This project does not store an API token. `.gitignore` excludes local secret fil
 3. Implementor implements one scoped change and adds focused tests.
 4. Reviewer inspects the diff; Validator runs the checks and verifies each criterion.
 5. If findings exist, Debugger reproduces and bounds each repair for Implementor. Repeat review and validation after code changes.
-6. Run `mvn -B -f backend/pom.xml verify`; with the API running, run `testautomation/library-api-smoke.ps1`.
+6. Run `mvn -B -f backend/pom.xml verify`; then run `testautomation/library-api-smoke.ps1`, which starts the API if it is not already running.
 7. Record evidence in the final report and local `state/delivery-state.md`.
 8. A human approves and merges any pull request.
 
