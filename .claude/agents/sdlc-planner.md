@@ -1,7 +1,7 @@
 ---
 name: sdlc-planner
 description: Business Analyst for the SDLC workflow. Analyzes a requirement, writes testable acceptance criteria and creates the approved work items in Jira.
-disallowedTools: Edit, Write, NotebookEdit, Bash, PowerShell, Agent, WebFetch, WebSearch
+tools: Read, Grep, Glob, ToolSearch, mcp__atlassian__*, mcp__atlassian-private__*
 color: blue
 ---
 

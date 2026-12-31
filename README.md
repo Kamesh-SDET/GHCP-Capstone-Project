@@ -34,7 +34,7 @@ The same workflow is available in Claude Code, with a final step that updates Co
 
 The orchestrator runs in the main session and asks for approval before writing to Jira or Confluence. The other roles are subagents in `.claude/agents/`: planner (BA), implementor, reviewer, validator (QA), debugger and documenter. The workflow is defined in `.claude/skills/run-sdlc/SKILL.md`.
 
-Before the first run, install Maven, connect the Atlassian server with `/mcp`, and set the Jira project and Confluence space in `.claude/sdlc-config.json`. To add a private Jira or Confluence, list it under `targets` in `.claude/sdlc-config.local.json`, which is not committed. Every run writes to all the targets.
+Before the first run, install Maven, connect the Atlassian server with `/mcp`, and set the Jira project and Confluence space in `.claude/sdlc-config.json`. To add a private Jira or Confluence, list it under `targets` in `.claude/sdlc-config.local.json`, which is not committed, and name its MCP server `atlassian-private`. Every run writes to all the targets.
 
 The pre-commit checks are in `scripts/hooks/review-before-commit.ps1`. They block commits to `main`, whitespace errors, invalid JSON, likely credentials and internal addresses, and run the backend tests when `backend/` changes.
 

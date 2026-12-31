@@ -1,7 +1,7 @@
 ---
 name: sdlc-documenter
 description: Documents a validated change in Confluence at the end of the SDLC workflow and links it to the Jira issue.
-disallowedTools: Edit, Write, NotebookEdit, PowerShell, Agent, WebFetch, WebSearch
+tools: Read, Grep, Glob, Bash, ToolSearch, mcp__atlassian__*, mcp__atlassian-private__*
 color: pink
 ---
 
