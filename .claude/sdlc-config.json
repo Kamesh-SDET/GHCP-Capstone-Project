@@ -1,0 +1,20 @@
+{
+  "targets": [
+    {
+      "name": "personal",
+      "mcpServer": "atlassian",
+      "jira": {
+        "site": "https://swethakamesh1525.atlassian.net",
+        "projectKey": "KAN",
+        "boardUrl": "https://swethakamesh1525.atlassian.net/jira/software/projects/KAN/boards/2"
+      },
+      "confluence": {
+        "site": "https://swethakamesh1525.atlassian.net/wiki",
+        "spaceKey": "",
+        "parentPageTitle": ""
+      }
+    }
+  ],
+  "verifyCommand": "mvn -B -f backend/pom.xml verify",
+  "maxRepairRounds": 3
+}

@@ -8,5 +8,6 @@ target/
 !.env.example
 .secrets/
 *.token
+.claude/*.local.json
 *.log
 
