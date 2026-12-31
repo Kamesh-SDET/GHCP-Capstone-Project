@@ -12,6 +12,7 @@ Provide a small local API for maintaining a library catalog and tracking whether
 4. A client can check out an available book and return a checked-out book.
 5. Unknown identifiers return HTTP 404.
 6. Invalid book submissions return HTTP 400; invalid checkout/return state transitions return HTTP 409.
+7. A client can filter the book list by availability with the optional `available` query parameter.
 
 ## Constraints
 
@@ -30,3 +31,10 @@ Provide a small local API for maintaining a library catalog and tracking whether
 - `POST /api/books/{id}/return` changes a checked-out book to available and returns HTTP 200.
 - Returning a book that is already available returns HTTP 409.
 - Checkout or return for an unknown ID returns HTTP 404.
+
+## Acceptance criteria for filtering by availability
+
+- `GET /api/books?available=true` returns HTTP 200 and only available books; `?available=false` returns only checked-out books.
+- Without the parameter, all books are returned. Results are in ascending `id` order in every case.
+- When no book matches, the response is HTTP 200 and an empty array.
+- Any value other than `true` or `false`, including an empty value, returns HTTP 400 with an error body whose `message` names `available`.

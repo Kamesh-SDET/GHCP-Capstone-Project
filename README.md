@@ -42,7 +42,7 @@ The pre-commit checks are in `scripts/hooks/review-before-commit.ps1`. They bloc
 
 The Java 21 / Spring Boot API uses in-memory storage:
 
-- `GET /api/books` — list books
+- `GET /api/books` — list books; optional `?available=true` or `?available=false` returns only available or only checked-out books
 - `GET /api/books/{id}` — retrieve a book
 - `POST /api/books` — add a book with a non-blank title and author
 - `POST /api/books/{id}/checkout` — check out an available book

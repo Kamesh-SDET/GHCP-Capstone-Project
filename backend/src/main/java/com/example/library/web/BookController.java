@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -27,8 +28,11 @@ public class BookController {
     }
 
     @GetMapping
-    public List<Book> findAll() {
-        return libraryService.findAll();
+    public List<Book> findAll(@RequestParam(required = false) String available) {
+        if (available == null) {
+            return libraryService.findAll();
+        }
+        return libraryService.findByAvailability(parseAvailable(available));
     }
 
     @GetMapping("/{id}")
@@ -54,5 +58,14 @@ public class BookController {
     @PostMapping("/{id}/return")
     public Book returnBook(@PathVariable long id) {
         return libraryService.returnBook(id);
+    }
+
+    // Spring's Boolean conversion also accepts values such as "yes" and "1", and treats empty as absent.
+    private static boolean parseAvailable(String value) {
+        return switch (value) {
+            case "true" -> true;
+            case "false" -> false;
+            default -> throw new InvalidQueryParameterException("available", "must be true or false");
+        };
     }
 }

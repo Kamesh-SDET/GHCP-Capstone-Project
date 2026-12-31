@@ -22,6 +22,12 @@ public class LibraryService {
                 .toList();
     }
 
+    public List<Book> findByAvailability(boolean available) {
+        return findAll().stream()
+                .filter(book -> book.available() == available)
+                .toList();
+    }
+
     public Book findById(long id) {
         Book book = books.get(id);
         if (book == null) {
